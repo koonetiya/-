@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дизайн карточек для маркетплейсов | Wildberries, Ozon, Яндекс Маркет</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FFB347; /* Персиковый */
+            --primary-dark: #FF9A1F; /* Темно-персиковый */
+            --secondary: #FFD166; /* Желтый */
+            --accent: #FF9A76; /* Акцентный персиковый */
+            --dark: #2D3748; /* Темный текст */
+            --light: #FFFFFF; /* Белый */
+            --light-bg: #FFF9F5; /* Светлый персиковый фон */
+            --gray: #718096;
+            --light-gray: #F7FAFC;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(255, 179, 71, 0.1);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(255, 179, 71, 0.3);
+        }
+
+        .nav-cta:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 154, 31, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            background: linear-gradient(135deg, var(--light) 0%, var(--light-bg) 100%);
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+            background: linear-gradient(120deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(255, 179, 71, 0.3);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 154, 31, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            border: 2px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 179, 71, 0.2);
+        }
+
+        .platforms {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .platform-tag {
+            background-color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 179, 71, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255, 179, 71, 0.2);
+        }
+
+        .platform-tag.wb {
+            color: #a50034;
+        }
+
+        .platform-tag.ozon {
+            color: #005bff;
+        }
+
+        .platform-tag.ym {
+            color: #fc3f1d;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .card-mockup {
+            background-color: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 25px 50px rgba(255, 179, 71, 0.15);
+            transform: rotate(3deg);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 179, 71, 0.1);
+        }
+
+        .card-mockup:hover {
+            transform: rotate(0deg) translateY(-10px);
+            box-shadow: 0 30px 60px rgba(255, 179, 71, 0.25);
+        }
+
+        .card-mockup img {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        .card-mockup-2 {
+            position: absolute;
+            top: 30px;
+            left: -30px;
+            z-index: -1;
+            transform: rotate(-5deg);
+            opacity: 0.8;
+        }
+
+        /* Services */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 30px auto 0;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 179, 71, 0.08);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 179, 71, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 179, 71, 0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .service-icon i {
+            font-size: 2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .service-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 20px;
+            display: inline-block;
+            padding: 8px 20px;
+            background-color: var(--light-bg);
+            border-radius: 50px;
+        }
+
+        /* Portfolio */
+        .portfolio-section {
+            background-color: var(--light-bg);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(255, 179, 71, 0.1);
+            transition: var(--transition);
+            background-color: white;
+            border: 1px solid rgba(255, 179, 71, 0.1);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(255, 179, 71, 0.2);
+        }
+
+        .portfolio-img {
+            height: 250px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .portfolio-img i {
+            font-size: 5rem;
+            color: white;
+            opacity: 0.9;
+        }
+
+        .portfolio-info {
+            padding: 30px;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .portfolio-info p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .portfolio-tag {
+            background-color: var(--light-bg);
+            color: var(--primary);
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 179, 71, 0.2);
+        }
+
+        /* Process */
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .process-step {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(255, 179, 71, 0.3);
+        }
+
+        .step-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .step-content p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 80px 0;
+            border-radius: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-50px, -50px) rotate(360deg); }
+        }
+
+        .cta-section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+
+        .cta-section .btn-primary {
+            background: white;
+            color: var(--primary);
+            position: relative;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+        }
+
+        .cta-section .btn-primary:hover {
+            background: var(--light-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2D3748 0%, #1A202C 100%);
+            color: white;
+            padding: 80px 0 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+            color: white;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #CBD5E0;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 10px;
+        }
+
+        .footer-links a i {
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-item i {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            width: 24px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 209, 102, 0.2);
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: translateY(-3px) rotate(10deg);
+            box-shadow: 0 8px 20px rgba(255, 179, 71, 0.3);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #A0AEC0;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 150px 0 80px;
+            }
+
+            .hero-content p {
+                margin: 0 auto 30px;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .platforms {
+                justify-content: center;
+            }
+
+            .card-mockup-2 {
+                display: none;
+            }
+
+            .section-title h2 {
+                font-size: 2.4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .process-step {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+
+            .step-number {
+                margin-bottom: 20px;
+            }
+
+            .cta-section h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-palette"></i>CartDesign
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#portfolio">Портфолио</a></li>
+                    <li><a href="#process">Процесс</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <a href="#contacts" class="nav-cta">Обсудить проект</a>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Дизайн карточек, которые <span>продают</span> на маркетплейсах</h1>
+                <p>Профессиональное оформление карточек товаров для Wildberries, Ozon, Яндекс Маркет. Увеличиваю конверсию и выделяю ваш товар среди конкурентов.</p>
+                
+                <div class="hero-btns">
+                    <a href="#portfolio" class="btn-primary">Смотреть портфолио</a>
+                    <a href="#contacts" class="btn-secondary">Обсудить проект</a>
+                </div>
+                
+                <div class="platforms">
+                    <div class="platform-tag wb">
+                        <i class="fas fa-box"></i>Wildberries
+                    </div>
+                    <div class="platform-tag ozon">
+                        <i class="fas fa-bolt"></i>Ozon
+                    </div>
+                    <div class="platform-tag ym">
+                        <i class="fas fa-shopping-bag"></i>Яндекс Маркет
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="card-mockup">
+                    <div style="width: 100%; height: 300px; background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                        <div style="text-align: center;">
+                            <i class="fas fa-tshirt" style="font-size: 4rem; color: white; margin-bottom: 15px; opacity: 0.9;"></i>
+                            <div>Главное фото товара</div>
+                            <div style="font-size: 0.9rem; opacity: 0.8; margin-top: 10px;">Привлекательный дизайн</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-mockup card-mockup-2">
+                    <div style="width: 100%; height: 250px; background: linear-gradient(135deg, var(--light-bg) 0%, rgba(255, 179, 71, 0.2) 100%); border-radius: 12px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Мои услуги</h2>
+                <p>Полный цикл оформления карточек товаров для увеличения конверсии и продаж</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Дизайн главного фото</h3>
+                    <p>Создание привлекательного и кликабельного главного изображения, которое выделит товар в ленте и увеличит CTR.</p>
+                    <div class="service-price">от 1 500 ₽</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <h3>Полный комплект фото</h3>
+                    <p>Обработка и оформление всего набора фотографий для карточки товара (5-10 изображений).</p>
+                    <div class="service-price">от 4 000 ₽</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Полный дизайн карточки</h3>
+                    <p>Комплексное оформление: фото, иконки, инфографика, текстовые блоки, схемы размеров.</p>
+                    <div class="service-price">от 7 000 ₽</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="section portfolio-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Портфолио</h2>
+                <p>Реальные кейсы по оформлению карточек товаров для различных категорий</p>
+            </div>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Одежда и обувь</h3>
+                        <p>Полное оформление карточек для категории fashion. Увеличение конверсии на 23%.</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Wildberries</span>
+                            <span class="portfolio-tag">Главное фото</span>
+                            <span class="portfolio-tag">Размерная сетка</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Электроника</h3>
+                        <p>Дизайн для гаджетов и аксессуаров. Создание инфографики и схем работы.</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Ozon</span>
+                            <span class="portfolio-tag">Инфографика</span>
+                            <span class="portfolio-tag">3D-визуализация</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Дом и сад</h3>
+                        <p>Оформление для товаров категории "Дом". Создание контекстных сцен использования.</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Яндекс Маркет</span>
+                            <span class="portfolio-tag">Контекстные фото</span>
+                            <span class="portfolio-tag">Схемы сборки</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Процесс работы</h2>
+                <p>Четкий план от обсуждения до готового результата</p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Брифинг и анализ</h3>
+                        <p>Обсуждаем задачу, изучаем товар, конкурентов и целевую аудиторию. Определяем ключевые преимущества для выделения.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Разработка концепции</h3>
+                        <p>Создаю мудборд, подбираю стиль, цвета, шрифты. Предлагаю 2-3 варианта концепции главного фото.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Дизайн и визуализация</h3>
+                        <p>Создаю полный комплект изображений: главное фото, дополнительные ракурсы, инфографику, иконки, схемы.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Финальная отдача</h3>
+                        <p>Предоставляю готовые файлы в нужных форматах и размерах, соответствующих требованиям маркетплейса.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-section">
+                <h2>Готовы увеличить конверсию карточек?</h2>
+                <p>Оставьте заявку и получите бесплатный аудит текущего оформления ваших товаров с рекомендациями по улучшению</p>
+                <a href="#contacts" class="btn-primary">Обсудить проект</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts -->
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>hello@cartdesign.ru</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+7 (999) 123-45-67</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Работаю удаленно по всей России</span>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-behance"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-dribbble"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Услуги</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Дизайн главного фото</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Полный комплект фото</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Дизайн всей карточки</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Аудит карточек</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Консультация</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Площадки</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Wildberries</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Ozon</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>Яндекс Маркет</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>AliExpress Россия</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i>СберМегаМаркет</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 CartDesign. Дизайн карточек для маркетплейсов. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            const navCta = document.querySelector('.nav-cta');
+            
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+                navCta.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navCta.style.display = 'block';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '20px';
+                navLinks.style.boxShadow = '0 10px 30px rgba(255, 179, 71, 0.15)';
+                navLinks.style.borderRadius = '0 0 20px 20px';
+                navLinks.style.gap = '20px';
+                
+                navCta.style.position = 'absolute';
+                navCta.style.top = 'calc(100% + 200px)';
+                navCta.style.left = '20px';
+                navCta.style.width = 'calc(100% - 40px)';
+                navCta.style.textAlign = 'center';
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const navLinks = document.querySelector('.nav-links');
+                    const navCta = document.querySelector('.nav-cta');
+                    if (window.innerWidth <= 768) {
+                        navLinks.style.display = 'none';
+                        navCta.style.display = 'none';
+                    }
+                }
+            });
+        });
+
+        // Simple form submission simulation
+        document.querySelectorAll('a[href="#contacts"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.classList.contains('btn-primary') || this.classList.contains('nav-cta')) {
+                    e.preventDefault();
+                    alert('Форма связи откроется здесь. На реальном сайте подключите Telegram/WhatsApp или форму обратной связи.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
